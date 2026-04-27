@@ -6,12 +6,12 @@ import work5 from "@/assets/work-5.jpg";
 import work6 from "@/assets/work-6.jpg";
 
 const works = [
-  { src: work1, title: "Olhar", category: "Ilustração" },
-  { src: work2, title: "Sombras", category: "Desenho" },
-  { src: work3, title: "Toque", category: "Fotografia" },
-  { src: work4, title: "Silêncio", category: "Desenho" },
-  { src: work5, title: "Noite Urbana", category: "Fotografia" },
-  { src: work6, title: "Fragmento", category: "Edição" },
+  { src: work1, title: "Perspectiva", category: "Fotografia" },
+  { src: work2, title: "Natureza Crua", category: "Pintura em Tela" },
+  { src: work3, title: "Santidade", category: "Fotografia" },
+  { src: work4, title: "Ruídos da Cidade", category: "Arte Digital" },
+  { src: work5, title: "Rabiscos da Madrugada", category: "Desenho" },
+  { src: work6, title: "Visceral", category: "Ilustração" },
 ];
 
 export function Portfolio() {

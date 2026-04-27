@@ -12,13 +12,13 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-5 text-muted-foreground">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-foreground transition-smooth">
+          <a href="https://www.instagram.com/ar.temys?igsh=MjF3aDliOTFydDIw" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-foreground transition-smooth">
             <Instagram size={18} />
           </a>
-          <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:text-foreground transition-smooth">
+          <a href="https://wa.me/13996582307" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:text-foreground transition-smooth">
             <MessageCircle size={18} />
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-foreground transition-smooth">
+          <a href="https://www.linkedin.com/in/rayssa-rodrigues-teixeira-a0b857274?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-foreground transition-smooth">
             <Linkedin size={18} />
           </a>
         </div>

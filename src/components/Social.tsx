@@ -3,20 +3,20 @@ import { Instagram, MessageCircle, Linkedin, ArrowUpRight } from "lucide-react";
 const socials = [
   {
     name: "Instagram",
-    handle: "@artemis.art",
-    href: "https://instagram.com",
+    handle: "@ar.temys",
+    href: "https://www.instagram.com/ar.temys?igsh=MjF3aDliOTFydDIw",
     Icon: Instagram,
   },
   {
     name: "WhatsApp",
     handle: "Fale comigo",
-    href: "https://wa.me/",
+    href: "https://wa.me/13996582307",
     Icon: MessageCircle,
   },
   {
     name: "LinkedIn",
     handle: "Rayssa Rodrigues Teixeira",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/rayssa-rodrigues-teixeira-a0b857274?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
     Icon: Linkedin,
   },
 ];
