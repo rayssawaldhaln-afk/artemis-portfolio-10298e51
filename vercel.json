@@ -1,0 +1,8 @@
+{
+    "relrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/"
+        }
+    ]
+}
