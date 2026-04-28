@@ -51,20 +51,20 @@
   --secondary-foreground: oklch(1 0 0);
   --muted: oklch(0.22 0 0);
   --muted-foreground: oklch(0.55 0 0);        /* #666666 */
-  --accent: oklch(0.32 0.13 354);             /* #5A0F2E roxo escuro */
+  --accent: oklch(30.957% 0.12341 25.268);             /* #5A0F2E roxo escuro */
   --accent-foreground: oklch(1 0 0);
 
   --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.22 0 0);
   --input: oklch(0.22 0 0);
-  --ring: oklch(0.32 0.13 354);
+  --ring: oklch(30.957% 0.12341 25.268);
 
   /* Gradientes & sombras */
   --gradient-hero: radial-gradient(ellipse at 50% 30%, oklch(0.18 0.05 354 / 0.5) 0%, oklch(0 0 0) 60%);
-  --gradient-accent: linear-gradient(135deg, oklch(0.32 0.13 354), oklch(0.18 0.08 354));
+  --gradient-accent: linear-gradient(135deg, oklch(30.957% 0.12341 25.268), oklch(17.641% 0.07239 29.223));
   --shadow-soft: 0 10px 30px -10px oklch(0 0 0 / 0.6);
-  --shadow-elevated: 0 20px 60px -20px oklch(0.32 0.13 354 / 0.4);
+  --shadow-elevated: 0 20px 60px -20px oklch(17.641% 0.07239 29.223);
   --transition-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
