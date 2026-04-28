@@ -28,7 +28,7 @@ export function Header() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-16 flex items-center justify-between">
-       <img src="logo.png" alt="Logo do site" class="logo" />
+       <img src="/logo.png" alt="Logo do site" class="logo" />
         <a href="#inicio" className="font-display text-2xl tracking-wide">
           Ártemis
         </a>
