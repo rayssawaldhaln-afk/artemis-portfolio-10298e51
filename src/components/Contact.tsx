@@ -2,7 +2,7 @@ import { useState } from "react";
 
 // 👉 Cole aqui a sua Access Key gratuita do Web3Forms
 // Pegue em: https://web3forms.com (cadastre com rayssawaldhaln@gmail.com)
-const WEB3FORMS_ACCESS_KEY = "COLE_SUA_ACCESS_KEY_AQUI";
+const WEB3FORMS_ACCESS_KEY = "85d740c8-75be-49ef-acfc-77ca770d2645";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
