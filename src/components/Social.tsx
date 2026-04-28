@@ -9,7 +9,7 @@ const socials = [
   },
   {
     name: "WhatsApp",
-    handle: "Fale comigo",
+    handle: "(13) 99658-2307",
     href: "https://wa.me/13996582307",
     Icon: MessageCircle,
   },
