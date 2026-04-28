@@ -1,13 +1,40 @@
 import { useState } from "react";
 
-export function Contact() {
-  const [sent, setSent] = useState(false);
+// 👉 Cole aqui a sua Access Key gratuita do Web3Forms
+// Pegue em: https://web3forms.com (cadastre com rayssawaldhaln@gmail.com)
+const WEB3FORMS_ACCESS_KEY = "COLE_SUA_ACCESS_KEY_AQUI";
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+export function Contact() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
-    (e.target as HTMLFormElement).reset();
+    const form = e.currentTarget;
+    setStatus("sending");
+
+    const formData = new FormData(form);
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.append("subject", "Nova mensagem do site Ártemis");
+    formData.append("from_name", "Portfólio Ártemis");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.success) {
+        setStatus("sent");
+        form.reset();
+        setTimeout(() => setStatus("idle"), 5000);
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -26,6 +53,15 @@ export function Contact() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Honeypot anti-spam */}
+          <input
+            type="checkbox"
+            name="botcheck"
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-2">
@@ -33,7 +69,9 @@ export function Contact() {
               </label>
               <input
                 required
+                name="name"
                 type="text"
+                maxLength={100}
                 className="w-full bg-transparent border-b border-border focus:border-accent outline-none py-3 transition-smooth"
               />
             </div>
@@ -43,7 +81,9 @@ export function Contact() {
               </label>
               <input
                 required
+                name="email"
                 type="email"
+                maxLength={255}
                 className="w-full bg-transparent border-b border-border focus:border-accent outline-none py-3 transition-smooth"
               />
             </div>
@@ -54,7 +94,9 @@ export function Contact() {
             </label>
             <textarea
               required
+              name="message"
               rows={5}
+              maxLength={2000}
               className="w-full bg-transparent border-b border-border focus:border-accent outline-none py-3 resize-none transition-smooth"
             />
           </div>
@@ -62,9 +104,13 @@ export function Contact() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-4">
             <button
               type="submit"
-              className="px-10 py-3 bg-foreground text-primary-foreground text-sm tracking-widest uppercase hover:bg-accent hover:text-accent-foreground transition-smooth"
+              disabled={status === "sending"}
+              className="px-10 py-3 bg-foreground text-primary-foreground text-sm tracking-widest uppercase hover:bg-accent hover:text-accent-foreground transition-smooth disabled:opacity-60"
             >
-              {sent ? "Mensagem enviada ✓" : "Enviar mensagem"}
+              {status === "sending" && "Enviando..."}
+              {status === "sent" && "Mensagem enviada ✓"}
+              {status === "error" && "Erro — tente novamente"}
+              {status === "idle" && "Enviar mensagem"}
             </button>
             <p className="text-sm text-muted-foreground">
               Ou entre em contato pelas redes sociais
