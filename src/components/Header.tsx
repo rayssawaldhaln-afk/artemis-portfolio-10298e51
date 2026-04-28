@@ -30,7 +30,7 @@ export function Header() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-16 flex items-center justify-between">
         <a href="#inicio" className="flex items-center gap-2 font-display text-2xl tracking-wide">
-          <img src={logo} alt="Logotipo Ártemis" className="h-10 w-10 object-contain" />
+          <img src={logo} alt="Logotipo Ártemis" className="h-20 w-20 object-contain" />
           <span>Ártemis</span>
         </a>
 
