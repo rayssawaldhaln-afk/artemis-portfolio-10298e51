@@ -77,6 +77,10 @@
     scroll-behavior: smooth;
   }
 
+.logo {
+  height: 40px;
+}
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
