@@ -21,6 +21,9 @@ export function Footer() {
           <a href="https://www.linkedin.com/in/rayssa-rodrigues-teixeira-a0b857274?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-foreground transition-smooth">
             <Linkedin size={18} />
           </a>
+           <a href="https://www.behance.net/rayssawaldhelm" aria-label="Behance" className="hover:text-foreground transition-smooth">
+            <Behance size={18} />
+          </a>
         </div>
 
         <p className="text-xs text-muted-foreground tracking-wider">
