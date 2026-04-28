@@ -1,4 +1,4 @@
-import { Instagram, MessageCircle, Linkedin, ArrowUpRight } from "lucide-react";
+import { Instagram, MessageCircle, Linkedin, Behance, ArrowUpRight } from "lucide-react";
 
 const socials = [
   {
@@ -18,6 +18,12 @@ const socials = [
     handle: "Rayssa Rodrigues Teixeira",
     href: "https://www.linkedin.com/in/rayssa-rodrigues-teixeira-a0b857274?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
     Icon: Linkedin,
+  },
+  {
+    name: "Behance",
+    handle: "Rayssa Rodrigues Teixeira",
+    href: "https://www.behance.net/rayssawaldhelm",
+    Icon: Behance,
   },
 ];
 
