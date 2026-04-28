@@ -5,16 +5,6 @@ import work4 from "@/assets/work-4.jpg";
 import work5 from "@/assets/work-5.jpg";
 import work6 from "@/assets/work-6.jpg";
 
-import logo from "@/assets/logo.png";
-
-export default function Header() {
-  return (
-    <header>
-      <img src={logo} alt="Logo" />
-    </header>
-  );
-}
-
 const works = [
   { src: work1, title: "Perspectiva", category: "Fotografia" },
   { src: work2, title: "Natureza Crua", category: "Pintura em Tela" },
