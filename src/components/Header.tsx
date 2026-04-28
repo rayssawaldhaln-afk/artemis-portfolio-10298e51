@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const links = [
   { href: "#inicio", label: "Início" },
@@ -28,8 +29,9 @@ export function Header() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-16 flex items-center justify-between">
-        <a href="#inicio" className="font-display text-2xl tracking-wide">
-          Ártemis
+        <a href="#inicio" className="flex items-center gap-2 font-display text-2xl tracking-wide">
+          <img src={logo} alt="Logotipo Ártemis" className="h-8 w-8 object-contain" />
+          <span>Ártemis</span>
         </a>
 
         <nav className="hidden md:flex items-center gap-10 text-sm">
