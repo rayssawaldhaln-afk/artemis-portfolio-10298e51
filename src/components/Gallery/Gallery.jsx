@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import artworks from "../../data/artworks";
-import ArtworkCard from "./ArtworkCard";
+import artworks from "@/data/artworks";
+import { ArtworkCard } from "./ArtworkCard";
 import "./Gallery.css";
 
 
@@ -28,9 +28,7 @@ function Gallery() {
 
 
   return (
-
     <section className="gallery-section" id="galeria">
-
 
       <div className="gallery-header">
 
@@ -50,7 +48,6 @@ function Gallery() {
       </div>
 
 
-
       <div className="gallery-filters">
 
         {categories.map((category) => (
@@ -62,15 +59,11 @@ function Gallery() {
                 ? "active"
                 : ""
             }
-
             onClick={() =>
               setActiveFilter(category)
             }
-
           >
-
             {category}
-
           </button>
 
         ))}
@@ -78,13 +71,9 @@ function Gallery() {
       </div>
 
 
+      <div className="gallery-grid" key={activeFilter}>
 
-<div 
-  className="gallery-grid"
-  key={activeFilter}
->
-
-        {filteredArtworks.map((artwork) => (
+        {filteredArtworks.map((artwork)=>(
 
           <ArtworkCard
             key={artwork.id}
@@ -93,15 +82,12 @@ function Gallery() {
 
         ))}
 
-
       </div>
 
 
     </section>
-
   );
-
 }
 
 
-export default Gallery;
+export { Gallery };

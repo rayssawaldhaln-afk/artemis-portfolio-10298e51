@@ -50,4 +50,4 @@ function ArtworkCard({ artwork }) {
 }
 
 
-export default ArtworkCard;
+export { ArtworkCard };
