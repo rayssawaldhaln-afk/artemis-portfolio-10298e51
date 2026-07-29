@@ -42,31 +42,26 @@ export function Gallery() {
   return (
     <section
       id="galeria"
-      className="bg-surface/40 py-24 md:py-32 px-6"
+      className="px-6 py-24 md:py-32"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-7xl">
 
-        {/* Cabeçalho */}
+        <div className="mb-20 text-center">
 
-        <div className="mb-16 text-center">
-
-          <p className="text-xs uppercase tracking-[0.4em] text-accent mb-4">
+          <p className="mb-4 text-xs uppercase tracking-[0.45em] text-accent">
             Galeria
           </p>
 
-          <h2 className="font-display text-4xl md:text-6xl leading-tight">
+          <h2 className="font-display text-4xl md:text-6xl">
             Trabalhos Selecionados
           </h2>
 
-          <p className="mt-6 max-w-2xl mx-auto text-muted-foreground">
-            Uma seleção de ilustrações, pinturas, fotografias e estudos.
-            Cada obra preserva sua composição original, valorizando detalhes
-            e diferentes formatos.
+          <p className="mx-auto mt-6 max-w-2xl text-muted-foreground">
+            Uma coleção de ilustrações, pinturas e estudos desenvolvidos ao
+            longo da minha trajetória artística.
           </p>
 
         </div>
-
-        {/* Masonry */}
 
         <div className="gallery-columns">
 
@@ -74,7 +69,7 @@ export function Gallery() {
 
             <figure
               key={work.title}
-              className="gallery-card group cursor-pointer"
+              className="gallery-card group"
             >
 
               <div className="overflow-hidden rounded-xl">
@@ -83,26 +78,23 @@ export function Gallery() {
                   src={work.src}
                   alt={work.title}
                   loading="lazy"
-                  className="
-                    w-full
-                    h-auto
-                    rounded-xl
-                    transition-transform
-                    duration-500
-                    group-hover:scale-[1.03]
-                  "
+                  className="w-full rounded-xl transition duration-500 group-hover:scale-[1.025]"
                 />
 
               </div>
 
-              <figcaption className="pt-4">
+              <figcaption className="mt-5">
 
-                <p className="text-xs uppercase tracking-[0.25em] text-accent mb-2">
+                <p className="text-[11px] uppercase tracking-[0.3em] text-accent">
+
                   {work.category}
+
                 </p>
 
-                <h3 className="font-display text-2xl">
+                <h3 className="mt-2 font-display text-2xl">
+
                   {work.title}
+
                 </h3>
 
               </figcaption>

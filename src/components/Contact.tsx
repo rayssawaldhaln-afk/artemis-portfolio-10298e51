@@ -1,59 +1,129 @@
 import { useState } from "react";
+import { Mail, Instagram, Palette } from "lucide-react";
 
-// 👉 Cole aqui a sua Access Key gratuita do Web3Forms
-// Pegue em: https://web3forms.com (cadastre com rayssawaldhaln@gmail.com)
 const WEB3FORMS_ACCESS_KEY = "85d740c8-75be-49ef-acfc-77ca770d2645";
 
 export function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle"
-  );
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     const form = e.currentTarget;
+
     setStatus("sending");
 
     const formData = new FormData(form);
+
     formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-    formData.append("subject", "Nova mensagem do site Ártemis");
+    formData.append("subject", "Nova mensagem do Portfólio Ártemis");
     formData.append("from_name", "Portfólio Ártemis");
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.success) {
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const result = await response.json();
+
+      if (result.success) {
         setStatus("sent");
         form.reset();
-        setTimeout(() => setStatus("idle"), 5000);
+
+        setTimeout(() => {
+          setStatus("idle");
+        }, 5000);
       } else {
         setStatus("error");
       }
     } catch {
       setStatus("error");
     }
-  };
+  }
 
   return (
-    <section id="contato" className="py-24 md:py-32 px-6 bg-surface/40">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12">
-          <p className="text-xs tracking-[0.4em] uppercase text-accent mb-4">
+    <section
+      id="contato"
+      className="bg-surface/40 px-6 py-24 md:py-32"
+    >
+      <div className="mx-auto grid max-w-7xl gap-20 lg:grid-cols-2">
+
+        {/* Coluna esquerda */}
+
+        <div>
+
+          <p className="mb-4 text-xs uppercase tracking-[0.45em] text-accent">
             Contato
           </p>
-          <h2 className="font-display text-4xl md:text-6xl mb-4">
-            Vamos criar juntos
+
+          <h2 className="font-display text-4xl md:text-6xl leading-tight">
+            Vamos criar algo incrível juntos.
           </h2>
-          <p className="text-muted-foreground">
-            Encomendas, parcerias ou apenas para trocar ideias.
+
+          <p className="mt-8 max-w-md leading-8 text-muted-foreground">
+            Estou disponível para encomendas, projetos autorais,
+            concept art, ilustrações editoriais e colaborações
+            criativas.
           </p>
+
+          <div className="mt-12 space-y-6">
+
+            <a
+              href="mailto:rayssawaldhaln@gmail.com"
+              className="flex items-center gap-4 transition hover:text-accent"
+            >
+              <Mail size={22} />
+
+              <span>
+                rayssawaldhaln@gmail.com
+              </span>
+
+            </a>
+
+            <a
+              href="https://instagram.com/ar.temys"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-4 transition hover:text-accent"
+            >
+              <Instagram size={22} />
+
+              <span>
+                Instagram
+              </span>
+
+            </a>
+
+            <a
+              href="https://www.artstation.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-4 transition hover:text-accent"
+            >
+              <Palette size={22} />
+
+              <span>
+                Portfólio
+              </span>
+
+            </a>
+
+          </div>
+
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Honeypot anti-spam */}
+        {/* Formulário */}
+
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-8"
+        >
           <input
             type="checkbox"
             name="botcheck"
@@ -62,61 +132,114 @@ export function Contact() {
             autoComplete="off"
           />
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-2">
-                Nome
-              </label>
-              <input
-                required
-                name="name"
-                type="text"
-                maxLength={100}
-                className="w-full bg-transparent border-b border-border focus:border-accent outline-none py-3 transition-smooth"
-              />
-            </div>
-            <div>
-              <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-2">
-                Email
-              </label>
-              <input
-                required
-                name="email"
-                type="email"
-                maxLength={255}
-                className="w-full bg-transparent border-b border-border focus:border-accent outline-none py-3 transition-smooth"
-              />
-            </div>
-          </div>
           <div>
-            <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-2">
-              Mensagem
+
+            <label className="mb-2 block text-xs uppercase tracking-[0.3em] text-muted-foreground">
+
+              Nome
+
             </label>
+
+            <input
+              required
+              name="name"
+              type="text"
+              maxLength={100}
+              className="
+                w-full
+                border-b
+                border-border
+                bg-transparent
+                py-4
+                outline-none
+                transition
+                focus:border-accent
+              "
+            />
+
+          </div>
+
+          <div>
+
+            <label className="mb-2 block text-xs uppercase tracking-[0.3em] text-muted-foreground">
+
+              Email
+
+            </label>
+
+            <input
+              required
+              name="email"
+              type="email"
+              maxLength={255}
+              className="
+                w-full
+                border-b
+                border-border
+                bg-transparent
+                py-4
+                outline-none
+                transition
+                focus:border-accent
+              "
+            />
+
+          </div>
+
+          <div>
+
+            <label className="mb-2 block text-xs uppercase tracking-[0.3em] text-muted-foreground">
+
+              Mensagem
+
+            </label>
+
             <textarea
               required
               name="message"
-              rows={5}
+              rows={6}
               maxLength={2000}
-              className="w-full bg-transparent border-b border-border focus:border-accent outline-none py-3 resize-none transition-smooth"
+              className="
+                w-full
+                resize-none
+                border-b
+                border-border
+                bg-transparent
+                py-4
+                outline-none
+                transition
+                focus:border-accent
+              "
             />
+
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-4">
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="px-10 py-3 bg-foreground text-primary-foreground text-sm tracking-widest uppercase hover:bg-accent hover:text-accent-foreground transition-smooth disabled:opacity-60"
-            >
-              {status === "sending" && "Enviando..."}
-              {status === "sent" && "Mensagem enviada ✓"}
-              {status === "error" && "Erro — tente novamente"}
-              {status === "idle" && "Enviar mensagem"}
-            </button>
-            <p className="text-sm text-muted-foreground">
-              Ou entre em contato pelas redes sociais
-            </p>
-          </div>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="
+              rounded-full
+              bg-accent
+              px-10
+              py-4
+              text-sm
+              uppercase
+              tracking-[0.2em]
+              text-white
+              transition
+              hover:scale-[1.03]
+              hover:shadow-elevated
+              disabled:opacity-60
+            "
+          >
+            {status === "idle" && "Enviar mensagem"}
+            {status === "sending" && "Enviando..."}
+            {status === "sent" && "Mensagem enviada ✓"}
+            {status === "error" && "Erro ao enviar"}
+          </button>
+
         </form>
+
       </div>
     </section>
   );
