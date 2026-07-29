@@ -2,36 +2,88 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center bg-hero overflow-hidden"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-hero"
     >
+      {/* Luz de fundo */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-accent/20 blur-[120px]" />
+        <div className="absolute left-1/2 top-0 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-accent/20 blur-[150px]" />
       </div>
 
-      <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-        <p className="fade-in text-xs tracking-[0.4em] uppercase text-muted-foreground mb-8">
-          Portfólio Visual
+      {/* Conteúdo */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-6 text-center">
+
+        <p className="fade-in mb-8 text-xs uppercase tracking-[0.45em] text-accent">
+          Ilustradora • Artista Visual
         </p>
-        <h1 className="fade-in-up delay-100 font-display text-7xl md:text-9xl leading-none mb-6">
+
+        <h1 className="fade-in-up delay-100 font-display text-6xl leading-none sm:text-7xl md:text-8xl lg:text-9xl">
           Ártemis
         </h1>
-        <p className="fade-in-up delay-200 text-lg md:text-xl text-foreground/80 mb-4">
-          Arte visual, ilustração e fotografia
+
+        <p className="fade-in-up delay-200 mt-8 max-w-2xl text-lg leading-relaxed text-foreground/85 md:text-xl">
+          Ilustrações, concept art, pintura digital e experimentações visuais
+          que exploram atmosfera, narrativa e emoção.
         </p>
-        <p className="fade-in-up delay-300 text-sm md:text-base text-muted-foreground max-w-xl mx-auto mb-12">
-          Uma jornada autêntica entre traços expressivos, contrastes marcantes
-          e olhares que contam histórias.
+
+        <p className="fade-in-up delay-300 mt-6 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">
+          Bem-vindo ao meu espaço criativo. Aqui você encontra uma seleção de
+          projetos desenvolvidos ao longo da minha trajetória artística.
         </p>
-        <a
-          href="#portfolio"
-          className="fade-in-up delay-500 inline-flex items-center gap-3 px-8 py-3 border border-foreground/30 text-sm tracking-widest uppercase hover:bg-foreground hover:text-primary-foreground transition-smooth"
-        >
-          Ver portfólio
-          <span aria-hidden>→</span>
-        </a>
+
+        {/* Botões */}
+        <div className="fade-in-up delay-500 mt-12 flex w-full max-w-md flex-col gap-4 sm:flex-row sm:justify-center">
+
+          <a
+            href="#galeria"
+            className="
+              inline-flex
+              items-center
+              justify-center
+              rounded-full
+              bg-accent
+              px-8
+              py-4
+              text-sm
+              font-medium
+              uppercase
+              tracking-[0.2em]
+              text-white
+              transition-all
+              hover:scale-[1.03]
+              hover:shadow-elevated
+            "
+          >
+            Explorar Galeria
+          </a>
+
+          <a
+            href="#contato"
+            className="
+              inline-flex
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-border
+              px-8
+              py-4
+              text-sm
+              uppercase
+              tracking-[0.2em]
+              transition-all
+              hover:border-accent
+              hover:text-accent
+            "
+          >
+            Contato
+          </a>
+
+        </div>
+
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground text-xs tracking-widest fade-in delay-500">
+      {/* Indicador */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-[10px] uppercase tracking-[0.35em] text-muted-foreground">
         SCROLL
       </div>
     </section>
