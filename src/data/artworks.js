@@ -4,7 +4,7 @@ const artworks = [
     title: "Fragmentos",
     category: "Ilustração",
     year: "2026",
-    image: "/artworks/fragmentos.webp",
+    image: "/artworks/Design sem nome (3).png",
     description:
       "Uma exploração visual entre formas orgânicas, memória e expressão."
   },
