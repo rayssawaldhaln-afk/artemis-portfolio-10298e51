@@ -14,7 +14,7 @@ const artworks = [
     title: "Entre Mundos",
     category: "Arte Digital",
     year: "2026",
-    image: "/artworks/entre-mundos.webp",
+    image: "/artworks/Design sem nome (3).png",
     description:
       "Composição digital criada explorando atmosfera, contraste e narrativa."
   },
@@ -24,7 +24,7 @@ const artworks = [
     title: "Identidade Visual Artemis",
     category: "Branding",
     year: "2026",
-    image: "/artworks/artemis-branding.webp",
+    image: "/artworks/Design sem nome (3).png",
     description:
       "Estudo de identidade visual, conceito e direção artística."
   },
@@ -34,7 +34,7 @@ const artworks = [
     title: "Paisagens Internas",
     category: "Fotografia",
     year: "2026",
-    image: "/artworks/paisagens.webp",
+    image: "/artworks/Design sem nome (3).png",
     description:
       "Registros fotográficos explorando luz, espaço e percepção."
   }
